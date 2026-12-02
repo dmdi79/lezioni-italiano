@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penne all'arrabbiata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a vocabulary lesson (A2/B1) for an adult learner
+   IDEA a Roman trattoria: the chalkboard "piatto del giorno" and a red-and-white checked tablecloth
+   PICTURE a bowl of penne in red sauce drawn on the chalkboard hero
+   COLOUR chalkboard #1f2a24, tomato red #d2361f, basil green #3f7d3a, white
+   TYPE Caveat (chalk lettering) + Nunito
+   LAYOUT laptop: chalkboard hero with title left and bowl right, gingham strip, then numbered exercises; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121513);--ink:light-dark(#1c1f1d,#eef1ee);--soft:light-dark(#5d635f,#b2b9b4);--red:light-dark(#c8321f,#ff6a55);--green:light-dark(#3f7d3a,#7fc178);--board:#1f2a24;--panel:light-dark(#f7f5f2,#1c201d);--line:light-dark(#e6e1da,#323833);--ok:light-dark(#1d7a46,#5fd393);--bad:light-dark(#c0392b,#ff7b6b);--blue:light-dark(#1f5fbf,#7fb0ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+h2{font:800 clamp(26px,3.6vw,36px)/1.1 Nunito,sans-serif;letter-spacing:-.01em;margin-bottom:6px}
+h2 .n{display:inline-grid;place-items:center;width:1.35em;height:1.35em;border-radius:50%;background:var(--red);color:#fff;font-size:.8em;margin-right:10px;vertical-align:.08em}
+h3{font:800 20px Nunito,sans-serif}
+p{margin:0 0 12px}
+.band{padding-block:clamp(26px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--board);color:#f2f0e8}
+.hg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,4vw,50px);align-items:center}
+.hero .k{font:700 30px Caveat,cursive;color:#f6c94c}
+.hero h1{font:700 clamp(54px,8vw,92px)/.95 Caveat,cursive;color:#fff}
+.hero .lead{font-size:18px;max-width:52ch;margin-top:14px;color:#dfe5df}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{border:1px solid #4d5b53;border-radius:999px;padding:4px 12px;font-size:14px;color:#dfe5df}
+.bowl svg{display:block;width:100%;max-height:380px}
+.ging{height:26px;background:conic-gradient(#d2361f 25%,#fff 0 50%,#d2361f 0 75%,#fff 0) 0 0/26px 26px;opacity:.9}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:800;font-size:15px;padding:8px 14px;border-radius:999px;background:var(--panel)}
+.nav a:hover{background:var(--red);color:#fff}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.intro{color:var(--soft);max-width:70ch;margin-bottom:20px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:14px}
+.pic{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.pic svg{display:block;width:100%;height:110px;background:#fff;border-radius:10px}
+.pic .num{font-weight:800;color:var(--red)}
+select,input[type=text],input[type=number]{width:100%;min-height:44px;font:16px Nunito,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px}
+input[type=number]{width:5.2em;text-align:center}
+.mk{font-size:14px;min-height:1.3em}
+.good{color:var(--ok)}.bad{color:var(--bad)}
+.ok-b{outline:2px solid var(--ok)}.bad-b{outline:2px solid var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--red);background:transparent;color:var(--ink);font:800 16px Nunito,sans-serif;cursor:pointer}
+.btn.fill{background:var(--red);color:#fff}
+.btn:hover{filter:brightness(1.05)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.res{font-weight:800}
+.alt{background:var(--panel)}
+.alt .pic{background:var(--bg)}
+.read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.nonna{background:var(--board);color:#f2f0e8;border-radius:18px;padding:22px;font-size:18px}
+.nonna b{font:700 26px Caveat,cursive;color:#f6c94c;display:block;margin-bottom:6px}
+.qt{list-style:none;margin:0;padding:0}
+.qt li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.qt .ok-i{outline:2px solid var(--ok)}.qt .bad-i{outline:2px solid var(--bad)}
+.order{list-style:none;margin:0;padding:0;counter-reset:o}
+.order li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--bg)}
+.order li::before{counter-increment:o;content:counter(o);font-weight:800;color:#fff;background:var(--red);border-radius:50%;width:1.9em;height:1.9em;display:grid;place-items:center}
+.order li.ok{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.order li.no{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
+.arrows{display:flex;gap:6px}
+.arrows button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:800 18px Nunito,sans-serif;cursor:pointer}
+.imp{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:10px 14px;align-items:center}
+.imp .inf{font-size:16px}
+.imp .inf b{color:var(--red)}
+.imp .sol{grid-column:1/-1;font-size:14px;margin-top:-4px;min-height:1.2em}
+.tipbox{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:16px}
+.tipbox b{color:var(--red)}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.word{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.word h3{color:var(--red);font-size:19px}
+.word .en{font-size:14px;color:var(--soft);font-style:italic}
+.word p{font-size:15.5px;margin:6px 0 0}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px 14px;align-items:center}
+.match .mk{grid-column:1/-1;margin-top:-6px}
+.culture{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{padding:10px 0;border-top:1px solid var(--line)}
+.facts b{color:var(--red)}
+.talk{background:var(--board);color:#f2f0e8;border-radius:18px;padding:20px}
+.talk h3{font:700 28px Caveat,cursive;color:#f6c94c}
+.talk ol{margin:8px 0 0;padding-left:22px}
+.talk li{margin-bottom:8px}
+.src a{color:var(--blue)}
+.foot{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:760px){.hg,.read,.culture{grid-template-columns:minmax(0,1fr)}.bowl svg{max-height:260px}.imp{grid-template-columns:minmax(0,1fr) auto}.imp .inf{grid-column:1/-1}.match{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="band hero"><div class="wrap hg">
+  <div>
+    <span class="k">Oggi in trattoria…</span>
+    <h1>Penne all’arrabbiata</h1>
+    <p class="lead">Un primo piatto romano piccante, veloce e con pochi ingredienti. Impariamo le parole per comprarli, cucinarli e raccontarli.</p>
+    <div class="chips"><span>Lessico · livello A2/B1</span><span>Ingredienti e utensili</span><span>Quantità</span><span>Imperativo informale</span><span>Cultura</span></div>
+  </div>
+  <div class="bowl"><svg id="bowl" viewBox="0 0 320 240" role="img" aria-label="Un piatto di penne all’arrabbiata"></svg></div>
+</div></header>
+<div class="ging" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Esercizi">
+  <a href="#e1">1 Ingredienti</a><a href="#e2">2 Utensili</a><a href="#e3">3 Quantità</a><a href="#e4">4 Procedimento</a><a href="#e5">5 Imperativo</a><a href="#e6">6 Parole in più</a><a href="#e7">7 Un po’ di storia</a>
+</nav>
+
+<section class="band" id="e1"><div class="wrap">
+  <h2><span class="n">1</span>Gli ingredienti</h2>
+  <p class="intro">Guarda i disegni e scegli il nome giusto. Ci sono gli ingredienti della ricetta classica e anche due ingredienti in più.</p>
+  <div class="pics" id="ing"></div>
+  <div class="row"><button class="btn fill" id="chk1" type="button">Controlla</button><button class="btn" id="rst1" type="button">Ricomincia</button><span class="res" id="res1"></span></div>
+</div></section>
+
+<section class="band alt" id="e2"><div class="wrap">
+  <h2><span class="n">2</span>Gli utensili</h2>
+  <p class="intro">Per preparare le penne all’arrabbiata servono anche questi oggetti. Collega ogni nome al disegno giusto.</p>
+  <div class="pics" id="ute"></div>
+  <div class="row"><button class="btn fill" id="chk2" type="button">Controlla</button><button class="btn" id="rst2" type="button">Ricomincia</button><span class="res" id="res2"></span></div>
+</div></section>
+
+<section class="band" id="e3"><div class="wrap">
+  <h2><span class="n">3</span>Le quantità</h2>
+  <p class="intro">Leggi come la signora Rita, cuoca di una trattoria romana, spiega la sua ricetta. Poi completa la lista degli ingredienti con i numeri.</p>
+  <div class="read">
+    <div class="nonna"><b>La ricetta della signora Rita</b>“Per quattro persone prendo <u>quattrocento</u> grammi di penne rigate e una scatola di pomodori pelati, sempre da <u>quattrocento</u> grammi. Nella padella metto <u>quattro</u> cucchiai di olio extravergine d’oliva, <u>due</u> spicchi d’aglio e <u>uno</u> o <u>due</u> peperoncini piccanti: dipende da quanto vi piace il piccante! Alla fine trito <u>due</u> o <u>tre</u> cucchiai di prezzemolo e grattugio <u>quaranta</u> grammi di pecorino romano. E il sale? Quanto basta!”</div>
+    <div>
+      <ul class="qt" id="qty"></ul>
+      <div class="row"><button class="btn fill" id="chk3" type="button">Controlla</button><button class="btn" id="rst3" type="button">Ricomincia</button><span class="res" id="res3"></span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="e4"><div class="wrap">
+  <h2><span class="n">4</span>Il procedimento</h2>
+  <p class="intro">I passaggi della ricetta sono in disordine. Usa le frecce per metterli nell’ordine giusto, poi premi “Controlla”: i passaggi al posto giusto diventano verdi.</p>
+  <ol class="order" id="ord"></ol>
+  <div class="row"><button class="btn fill" id="chk4" type="button">Controlla</button><button class="btn" id="sol4" type="button">Mostra la soluzione</button><button class="btn" id="rst4" type="button">Mescola di nuovo</button><span class="res" id="res4"></span></div>
+</div></section>
+
+<section class="band" id="e5"><div class="wrap">
+  <h2><span class="n">5</span>L’imperativo informale</h2>
+  <p class="intro">Adesso dai le istruzioni a un amico che cucina per la prima volta. Trasforma i verbi all’imperativo con <b>tu</b>.</p>
+  <div class="imp" id="imp"></div>
+  <div class="row"><button class="btn fill" id="chk5" type="button">Controlla</button><button class="btn" id="sol5" type="button">Mostra le soluzioni</button><button class="btn" id="rst5" type="button">Ricomincia</button><span class="res" id="res5"></span></div>
+  <div class="tipbox"><b>Ricorda:</b> i verbi in -are finiscono in <b>-a</b> (mescola, scola, butta); i verbi in -ere e -ire finiscono in <b>-i</b> (metti, aggiungi, servi). I pronomi si attaccano al verbo: <i>versarla</i> → <b>versala</b>, <i>farli soffriggere</i> → <b>falli soffriggere</b>. Fare → <b>fa’</b> o <b>fai</b>.</div>
+</div></section>
+
+<section class="band alt" id="e6"><div class="wrap">
+  <h2><span class="n">6</span>Parole in più</h2>
+  <p class="intro">Parole ed espressioni che trovi in quasi tutte le ricette italiane. Leggile, poi fai il gioco qui sotto.</p>
+  <div class="words" id="words"></div>
+  <div class="tipbox" style="background:var(--bg)">
+    <h3 style="margin-bottom:10px">Che cosa vuol dire?</h3>
+    <div class="match" id="mt"></div>
+    <div class="row"><button class="btn fill" id="chk6" type="button">Controlla</button><button class="btn" id="rst6" type="button">Ricomincia</button><span class="res" id="res6"></span></div>
+  </div>
+</div></section>
+
+<section class="band" id="e7"><div class="wrap culture">
+  <div>
+    <h2><span class="n">7</span>Un po’ di storia</h2>
+    <ul class="facts">
+      <li><b>Da dove viene?</b> Da Roma e dal Lazio. È un piatto della cucina popolare romana, oggi famoso in tutto il mondo.</li>
+      <li><b>Perché “arrabbiata”?</b> Perché il peperoncino è così piccante che chi la mangia diventa rosso in faccia, come una persona arrabbiata.</li>
+      <li><b>Quando è nata?</b> Non si sa con precisione: nel Novecento. Il “sugo all’arrabbiata” compare nel famoso libro di cucina di Ada Boni, <i>Il talismano della felicità</i>, e dopo la Seconda guerra mondiale si mangia nelle trattorie e nelle osterie di Roma.</li>
+      <li><b>Al cinema:</b> le penne all’arrabbiata compaiono in due film degli anni Settanta, <i>Roma</i> di Federico Fellini e <i>La grande abbuffata</i> di Marco Ferreri.</li>
+      <li><b>Penne lisce o rigate?</b> A Roma si usano le <b>penne rigate</b>: le righe trattengono meglio il sugo.</li>
+      <li><b>Formaggio sì o no?</b> Qui le ricette non sono d’accordo. Molti romani aggiungono il pecorino romano, altri dicono che nell’arrabbiata il formaggio non va. E tu?</li>
+    </ul>
+  </div>
+  <div class="talk">
+    <h3>Parliamone</h3>
+    <ol>
+      <li>Ti piace il cibo piccante? Qual è il piatto più piccante che hai mangiato?</li>
+      <li>Nel tuo paese c’è un piatto “arrabbiato”, cioè molto piccante? Come si prepara?</li>
+      <li>Con o senza pecorino? Perché?</li>
+      <li>Qual è un piatto veloce che prepari quando torni a casa stanco?</li>
+      <li>Spiega a un amico la tua ricetta preferita usando l’imperativo: <i>prendi, metti, aggiungi, lascia cuocere…</i></li>
+    </ol>
+  </div>
+</div></section>
+
+
+<footer class="band foot"><div class="wrap">Lezione interattiva preparata per lo studente. Le quantità della signora Rita sono un esempio: ogni famiglia romana ha la sua versione.</div></footer>
+
+<script>
+{
+const $=s=>document.getElementById(s);
+const shuffle=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a};
+const norm=s=>s.toLowerCase().trim().replace(/[’`]/g,"'").replace(/\s+/g,' ').replace(/[.!]/g,'');
+
+/* bowl */
+{let g='<ellipse cx="160" cy="196" rx="130" ry="22" fill="#000" opacity=".25"/><ellipse cx="160" cy="150" rx="140" ry="62" fill="#f4f1ea"/><ellipse cx="160" cy="146" rx="112" ry="46" fill="#e6e1d6"/><ellipse cx="160" cy="142" rx="96" ry="38" fill="#b8321c"/>';
+ let s=3;const r=()=>(s=s*16807%2147483647)/2147483647;
+ for(let i=0;i<26;i++){const a=r()*6.28,d=Math.sqrt(r()),x=160+Math.cos(a)*80*d,y=138+Math.sin(a)*28*d,ang=r()*180;g+=`<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${ang.toFixed(0)})"><path d="M-13,-4L11,-6L13,4L-11,6Z" fill="#f0c46a" stroke="#c8902e" stroke-width=".8"/><path d="M-6,-5L-4,5M0,-5L2,5M6,-5L8,5" stroke="#d9a548" stroke-width=".8"/><ellipse cx="12" cy="-1" rx="2" ry="5" fill="#b8321c"/></g>`}
+ for(let i=0;i<14;i++){g+=`<circle cx="${(100+r()*120).toFixed(1)}" cy="${(120+r()*36).toFixed(1)}" r="2.2" fill="#3f7d3a"/>`}
+ for(let i=0;i<5;i++){g+=`<path d="M${(110+r()*100).toFixed(0)},${(124+r()*30).toFixed(0)}q3,-4 7,-1" stroke="#7a1c10" stroke-width="2.2" fill="none"/>`}
+ g+='<path d="M250,70C262,52 280,52 290,60C296,66 286,76 274,74C266,73 258,74 250,70Z" fill="#d2361f"/><path d="M250,70C246,64 242,62 238,62" stroke="#3f7d3a" stroke-width="3" fill="none"/>';
+ $('bowl').innerHTML=g}
+
+/* drawings */
+const W='viewBox="0 0 120 100" aria-hidden="true"';
+const D={
+ penne:`<g>${[0,1,2,3].map(i=>`<g transform="translate(${26+i*20},${30+(i%2)*22}) rotate(-28)"><path d="M0,0L30,-4L34,8L4,12Z" fill="#f0c46a" stroke="#c8902e"/><path d="M8,-1L11,11M15,-2L18,10M22,-3L25,9" stroke="#c8902e" stroke-width=".9"/><ellipse cx="32" cy="2" rx="2.5" ry="6" fill="#fff6dc" stroke="#c8902e"/></g>`).join('')}</g>`,
+ prezzemolo:`<path d="M60,92L58,50M60,92L44,46M60,92L76,46" stroke="#3f7d3a" stroke-width="2.4"/>${[[58,40],[42,38],[76,38],[50,28],[68,28],[60,20],[36,48],[84,48]].map(([x,y])=>`<g transform="translate(${x},${y})"><circle r="8" fill="#4e9a45"/><circle cx="-5" cy="-3" r="5" fill="#5fae55"/><circle cx="5" cy="-4" r="5" fill="#3f8a38"/></g>`).join('')}`,
+ pelati:`<rect x="34" y="18" width="52" height="70" rx="5" fill="#c9ced4"/><rect x="34" y="30" width="52" height="46" fill="#d2361f"/><circle cx="60" cy="53" r="13" fill="#e8553c"/><path d="M54,41q6,-6 12,0" stroke="#3f7d3a" stroke-width="3" fill="none"/><ellipse cx="60" cy="18" rx="26" ry="5" fill="#e3e6ea" stroke="#9aa1a8"/><path d="M34,84H86" stroke="#9aa1a8"/>`,
+ aglio:`<path d="M60,20C64,30 82,40 84,62C86,80 72,88 60,88C48,88 34,80 36,62C38,40 56,30 60,20Z" fill="#f6f1e6" stroke="#b9ae98" stroke-width="1.6"/><path d="M60,26C58,44 52,60 54,86M60,26C62,44 68,60 66,86M60,26C50,40 42,56 44,80M60,26C70,40 78,56 76,80" stroke="#cfc4ad" fill="none"/><path d="M56,88q4,6 8,0" stroke="#b9ae98" fill="none"/>`,
+ olio:`<path d="M52,8H68V22C68,28 80,34 80,46V90H40V46C40,34 52,28 52,22Z" fill="#7d8f2a" opacity=".9"/><rect x="52" y="4" width="16" height="8" rx="2" fill="#2d2d2d"/><rect x="44" y="52" width="32" height="26" rx="3" fill="#f4ead0"/><path d="M50,62H70M50,68H66" stroke="#7d8f2a" stroke-width="2"/><path d="M47,48V86" stroke="#fff" stroke-width="3" opacity=".35"/>`,
+ peperoncino:`<path d="M30,34C48,30 70,36 86,52C94,60 98,72 94,80C88,72 78,64 64,56C50,48 38,46 30,46Z" fill="#d2361f"/><path d="M38,38C52,38 66,42 78,52" stroke="#f08a78" stroke-width="2.5" fill="none" opacity=".7"/><path d="M30,34C24,32 20,36 22,42C24,46 28,46 30,46Z" fill="#3f7d3a"/><path d="M22,40C16,38 12,32 14,26" stroke="#3f7d3a" stroke-width="3" fill="none"/>`,
+ pecorino:`<path d="M18,70L74,30L100,70Z" fill="#f2e3b8" stroke="#b89a55" stroke-width="1.6"/><path d="M18,70L100,70L100,80L18,80Z" fill="#7a5a2a"/><circle cx="66" cy="56" r="3" fill="#e2cf98"/><circle cx="80" cy="62" r="2" fill="#e2cf98"/>${[...Array(18)].map((_,i)=>`<path d="M${16+(i*7)%40},${88-(i%4)*2}l3,-1" stroke="#e6d39c" stroke-width="2"/>`).join('')}`,
+ sale:`<path d="M24,62H96L88,86C86,90 34,90 32,86Z" fill="#2f6db5"/><ellipse cx="60" cy="62" rx="36" ry="7" fill="#4a86c9"/>${[...Array(20)].map((_,i)=>{const x=34+(i*11)%50,y=46+(i*5)%16;return `<rect x="${x}" y="${y}" width="6" height="6" transform="rotate(${i*17} ${x+3} ${y+3})" fill="#f4f7fa" stroke="#7f8a96" stroke-width=".9"/>`}).join('')}`,
+ basilico:`<path d="M60,92V40" stroke="#3f7d3a" stroke-width="2.4"/>${[[44,46,-30],[76,46,30],[46,64,-20],[74,64,20],[60,28,0]].map(([x,y,a])=>`<ellipse cx="${x}" cy="${y}" rx="14" ry="9" transform="rotate(${a} ${x} ${y})" fill="#3f9a3a"/><path d="M${x-10},${y}H${x+10}" transform="rotate(${a} ${x} ${y})" stroke="#2f7a2c"/>`).join('')}`,
+ padella:`<ellipse cx="50" cy="58" rx="36" ry="12" fill="#2e2e2e"/><path d="M14,58V64C14,72 86,72 86,64V58" fill="#3c3c3c"/><ellipse cx="50" cy="57" rx="31" ry="9" fill="#555"/><path d="M84,58L114,50" stroke="#2e2e2e" stroke-width="7" stroke-linecap="round"/>`,
+ pentola:`<path d="M26,36H94V80C94,86 26,86 26,80Z" fill="#b9c0c8"/><ellipse cx="60" cy="36" rx="34" ry="7" fill="#d5dbe1" stroke="#9aa3ad"/><path d="M26,46H16M94,46H104" stroke="#555" stroke-width="6" stroke-linecap="round"/><path d="M34,40V80" stroke="#fff" stroke-width="4" opacity=".4"/>`,
+ scolapasta:`<path d="M22,40H98L88,78C86,84 34,84 32,78Z" fill="#e05a3a"/><ellipse cx="60" cy="40" rx="38" ry="7" fill="#f07a5a"/>${[...Array(14)].map((_,i)=>`<circle cx="${36+(i%7)*8}" cy="${54+Math.floor(i/7)*12}" r="2.2" fill="#8c2a17"/>`).join('')}<path d="M50,84H70L72,90H48Z" fill="#b8402a"/><path d="M22,40H12M98,40H108" stroke="#b8402a" stroke-width="5" stroke-linecap="round"/>`,
+ cucchiaio:`<g transform="rotate(-35 60 50)"><ellipse cx="60" cy="22" rx="11" ry="15" fill="#c48a4c"/><ellipse cx="60" cy="22" rx="7" ry="10" fill="#b57a3c"/><rect x="57" y="34" width="6" height="56" rx="3" fill="#c48a4c"/></g>`,
+ tagliere:`<rect x="14" y="30" width="80" height="50" rx="8" fill="#d6a46a"/><rect x="92" y="46" width="18" height="18" rx="6" fill="#d6a46a"/><circle cx="102" cy="55" r="4" fill="#fff"/><path d="M22,44Q54,40 86,46M22,60Q54,56 86,62" stroke="#b8844a" fill="none"/>`,
+ coltello:`<path d="M12,58L76,50L80,62L16,64Z" fill="#cfd5db" stroke="#9aa3ad"/><path d="M12,58C10,60 12,64 16,64" fill="#cfd5db"/><rect x="78" y="50" width="34" height="13" rx="5" fill="#2e2e2e"/><circle cx="88" cy="56" r="1.6" fill="#999"/><circle cx="102" cy="56" r="1.6" fill="#999"/>`,
+ grattugia:`<path d="M40,26H80L88,88H32Z" fill="#c9ced4" stroke="#8f98a2"/><path d="M50,12H70V26H50Z" fill="none" stroke="#2e2e2e" stroke-width="5"/>${[...Array(20)].map((_,i)=>`<path d="M${46+(i%5)*7},${38+Math.floor(i/5)*11}l3,-2" stroke="#6b737c" stroke-width="2"/>`).join('')}`,
+ coperchio:`<path d="M18,64C18,42 102,42 102,64Z" fill="#b9c0c8" stroke="#8f98a2"/><path d="M14,64H106" stroke="#8f98a2" stroke-width="4" stroke-linecap="round"/><rect x="52" y="32" width="16" height="10" rx="4" fill="#2e2e2e"/>`,
+ mestolo:`<path d="M84,12C80,30 72,46 62,56" stroke="#8f98a2" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M40,56H76C76,76 40,76 40,56Z" fill="#b9c0c8" stroke="#8f98a2"/><ellipse cx="58" cy="56" rx="18" ry="4" fill="#d5dbe1"/>`,
+ piatto:`<ellipse cx="60" cy="60" rx="48" ry="20" fill="#fff" stroke="#c9ced4" stroke-width="2"/><ellipse cx="60" cy="58" rx="30" ry="11" fill="#eef0f2" stroke="#d5dbe1"/>`
+};
+function matchEx(box,items,names,chk,rst,res){
+ const order=shuffle(items);
+ const draw=()=>{$(box).innerHTML=order.map((it,i)=>`<div class="pic"><span class="num">${i+1}.</span><svg ${W}>${D[it[0]]}</svg><select id="${box}${i}" aria-label="Disegno ${i+1}"><option value="">scegli…</option>${names.map(n=>`<option>${n}</option>`).join('')}</select><span class="mk" id="${box}m${i}"></span></div>`).join('');$(res).textContent=''};
+ draw();
+ $(chk).onclick=()=>{let ok=0;order.forEach((it,i)=>{const s=$(box+i),m=$(box+'m'+i),g=s.value===it[1];if(g)ok++;s.className=g?'ok-b':'bad-b';m.className='mk '+(g?'good':'bad');m.textContent=g?'Giusto!':'È: '+it[1]});$(res).textContent=`${ok} su ${order.length}`};
+ $(rst).onclick=draw;
+}
+const ING=[['penne','penne rigate'],['prezzemolo','prezzemolo'],['pelati','pomodori pelati'],['aglio','aglio'],['olio','olio extravergine d’oliva'],['peperoncino','peperoncino'],['pecorino','pecorino grattugiato'],['sale','sale grosso'],['basilico','basilico']];
+matchEx('ing',ING,ING.map(x=>x[1]).sort((a,b)=>a.localeCompare(b,'it')),'chk1','rst1','res1');
+const UTE=[['padella','una padella'],['pentola','una pentola'],['scolapasta','uno scolapasta'],['cucchiaio','un cucchiaio di legno'],['tagliere','un tagliere'],['coltello','un coltello'],['grattugia','una grattugia'],['coperchio','un coperchio'],['mestolo','un mestolo'],['piatto','un piatto fondo']];
+matchEx('ute',UTE,UTE.map(x=>x[1]).sort((a,b)=>a.localeCompare(b,'it',{ignorePunctuation:true})),'chk2','rst2','res2');
+
+/* quantities */
+const QD=[{t:'grammi di penne rigate',a:[400]},{t:'grammi di pomodori pelati',a:[400]},{t:'cucchiai di olio extravergine d’oliva',a:[4]},{t:'spicchi d’aglio',a:[2]},{t:'peperoncini piccanti',a:[1,2]},{t:'cucchiai di prezzemolo tritato',a:[2,3]},{t:'grammi di pecorino romano grattugiato',a:[40]}];
+const drawQ=()=>{$('qty').innerHTML=QD.map((q,i)=>`<li>${q.a.map((_,j)=>`${j?'<span>o</span>':''}<input type="number" min="0" inputmode="numeric" id="q${i}_${j}" aria-label="Quantità ${i+1}">`).join('')}<span>${q.t}</span></li>`).join('');$('res3').textContent=''};
+drawQ();
+$('chk3').onclick=()=>{let ok=0,tot=0;QD.forEach((q,i)=>q.a.forEach((v,j)=>{tot++;const el=$(`q${i}_${j}`),g=+el.value===v;if(g)ok++;el.className=g?'ok-i':'bad-i';if(!g)el.title='Risposta: '+v}));$('res3').textContent=`${ok} su ${tot}`+(ok<tot?' · rileggi il testo: i numeri sono sottolineati':'')};
+$('rst3').onclick=drawQ;
+
+/* procedure */
+const STEPS=[
+ 'Mettere sul fuoco una pentola con abbondante acqua e, quando bolle, salarla.',
+ 'Schiacciare l’aglio e tritare il peperoncino.',
+ 'Mettere in una padella l’olio, l’aglio e il peperoncino.',
+ 'Farli soffriggere per un minuto a fuoco basso.',
+ 'Aggiungere i pomodori pelati e schiacciarli con una forchetta.',
+ 'Lasciare addensare il sugo per dieci minuti.',
+ 'Nel frattempo buttare la pasta nell’acqua bollente.',
+ 'Aggiungere al sugo metà del prezzemolo.',
+ 'Scolare la pasta al dente e versarla nella padella.',
+ 'Mescolare e amalgamare tutto per un minuto, a fuoco vivace.',
+ 'Impiattare e spolverizzare con il prezzemolo rimasto e il pecorino.'
+];
+let ord=[];
+const drawO=(chk)=>{$('ord').innerHTML=ord.map((k,i)=>`<li class="${chk?(k===i?'ok':'no'):''}"><span>${STEPS[k]}</span><span class="arrows"><button type="button" data-u="${i}" aria-label="Sposta su">↑</button><button type="button" data-d="${i}" aria-label="Sposta giù">↓</button></span></li>`).join('')};
+const mixO=()=>{do{ord=shuffle([...STEPS.keys()])}while(ord.every((k,i)=>k===i));drawO();$('res4').textContent=''};
+$('ord').onclick=e=>{const u=e.target.closest('[data-u]'),d=e.target.closest('[data-d]');let i,j;if(u){i=+u.dataset.u;j=i-1}else if(d){i=+d.dataset.d;j=i+1}else return;if(j<0||j>=ord.length)return;[ord[i],ord[j]]=[ord[j],ord[i]];drawO();$('res4').textContent='';const b=$('ord').querySelectorAll('li')[j].querySelector(u?'[data-u]':'[data-d]');if(b)b.focus()};
+$('chk4').onclick=()=>{const ok=ord.filter((k,i)=>k===i).length;drawO(true);$('res4').textContent=ok===ord.length?'Perfetto! Tutto in ordine.':`${ok} su ${ord.length} al posto giusto`};
+$('sol4').onclick=()=>{ord=[...STEPS.keys()];drawO(true);$('res4').textContent='Ecco l’ordine giusto.'};
+$('rst4').onclick=mixO;mixO();
+
+/* imperative */
+const IMP=[
+ ['<b>Mettere</b> sul fuoco la pentola e, quando bolle, <b>salarla</b>.',['metti','salala'],'Metti… salala'],
+ ['<b>Schiacciare</b> l’aglio',['schiaccia'],'Schiaccia'],
+ ['<b>Tritare</b> il peperoncino',['trita'],'Trita'],
+ ['<b>Farli</b> soffriggere per un minuto',['falli','fa\'li','fai li'],'Falli (soffriggere)'],
+ ['<b>Aggiungere</b> i pomodori pelati',['aggiungi'],'Aggiungi'],
+ ['<b>Lasciare</b> addensare il sugo',['lascia'],'Lascia'],
+ ['<b>Buttare</b> la pasta',['butta'],'Butta'],
+ ['<b>Scolare</b> la pasta al dente',['scola'],'Scola'],
+ ['<b>Versarla</b> nella padella',['versala'],'Versala'],
+ ['<b>Mescolare</b> tutto',['mescola'],'Mescola'],
+ ['<b>Impiattare</b>',['impiatta'],'Impiatta'],
+ ['<b>Spolverizzare</b> con il pecorino',['spolverizza'],'Spolverizza']
+];
+const drawI=()=>{$('imp').innerHTML=IMP.map((x,i)=>`<label class="inf" for="i${i}">${i+1}. ${x[0]}</label><input type="text" id="i${i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="tu…"><span class="mk" id="im${i}"></span><span class="sol" id="is${i}"></span>`).join('');$('res5').textContent=''};
+drawI();
+const okImp=(v,x)=>{const t=norm(v).split(/[ ,…]+/).filter(Boolean);if(x[1].length===2&&x[1][0]==='metti')return t.includes('metti')&&t.includes('salala');return x[1].some(a=>norm(v).startsWith(a))};
+$('chk5').onclick=()=>{let ok=0;IMP.forEach((x,i)=>{const el=$('i'+i),g=okImp(el.value,x);if(g)ok++;el.className=g?'ok-b':'bad-b';const m=$('im'+i);m.className='mk '+(g?'good':'bad');m.textContent=g?'✓':'✗'});$('res5').textContent=`${ok} su ${IMP.length}`};
+$('sol5').onclick=()=>IMP.forEach((x,i)=>{$('is'+i).textContent='Soluzione: '+x[2]});
+$('rst5').onclick=drawI;
+
+/* extra words */
+const WORDS=[
+ ['al dente','firm to the bite','Pasta cotta ma ancora un po’ soda: non deve essere molle.'],
+ ['q.b. (quanto basta)','as needed, to taste','Si usa per sale, olio, pepe: metti la quantità che ti sembra giusta.'],
+ ['soffriggere','to sauté gently','Cuocere piano in poco olio, a fuoco basso, aglio, cipolla o peperoncino.'],
+ ['tritare','to chop finely','Tagliare a pezzetti molto piccoli: si trita il prezzemolo.'],
+ ['schiacciare','to crush','Premere con forza: si schiaccia l’aglio con il coltello.'],
+ ['addensare','to thicken','Il sugo cuoce e perde acqua: diventa più denso.'],
+ ['scolare','to drain','Togliere l’acqua dalla pasta con lo scolapasta.'],
+ ['amalgamare','to mix together','Mescolare bene finché gli ingredienti diventano una cosa sola.'],
+ ['spolverizzare','to sprinkle','Mettere sopra un po’ di formaggio o di prezzemolo, come la polvere.'],
+ ['impiattare','to plate','Mettere il cibo nei piatti, in modo ordinato.'],
+ ['un ciuffo / una manciata / un pizzico','a sprig / a handful / a pinch','Quantità senza bilancia: un ciuffo di prezzemolo, una manciata di sale grosso, un pizzico di sale fino.'],
+ ['l’acqua di cottura','pasta water','L’acqua dove cuoce la pasta: un mestolo aiuta a rendere il sugo cremoso.'],
+ ['a fuoco basso / vivace','on low / high heat','La forza della fiamma del fornello.'],
+ ['piccante','spicy, hot','Che “brucia” in bocca, come il peperoncino. Non confondere con caldo (temperatura).'],
+ ['un primo (piatto)','first course','Pasta, riso o zuppa. Dopo viene il secondo: carne o pesce.']
+];
+$('words').innerHTML=WORDS.map(w=>`<div class="word"><h3>${w[0]}</h3><span class="en">${w[1]}</span><p>${w[2]}</p></div>`).join('');
+const MT=[['scolare','togliere l’acqua dalla pasta'],['spolverizzare','mettere sopra un po’ di formaggio'],['tritare','tagliare a pezzetti molto piccoli'],['al dente','cotta ma ancora un po’ soda'],['q.b.','la quantità che serve'],['impiattare','mettere il cibo nei piatti'],['piccante','che brucia in bocca']];
+const drawM=()=>{const defs=shuffle(MT.map(m=>m[1]));$('mt').innerHTML=MT.map((m,i)=>`<label for="m${i}"><b>${m[0]}</b></label><select id="m${i}"><option value="">scegli…</option>${defs.map(d=>`<option>${d}</option>`).join('')}</select><span class="mk" id="mm${i}"></span>`).join('');$('res6').textContent=''};
+drawM();
+$('chk6').onclick=()=>{let ok=0;MT.forEach((m,i)=>{const s=$('m'+i),g=s.value===m[1];if(g)ok++;s.className=g?'ok-b':'bad-b';const k=$('mm'+i);k.className='mk '+(g?'good':'bad');k.textContent=g?'Giusto!':'È: '+m[1]});$('res6').textContent=`${ok} su ${MT.length}`};
+$('rst6').onclick=drawM;
+}
+</script>
+</body>
+</html>
