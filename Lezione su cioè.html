@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lezione su cioè</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a lively language lesson for an adult learner
+   IDEA an Italian fumetto: every use of "cioè" lives in a speech bubble
+   PICTURE the word built from tiles (ciò + è) and four big bubbles, one per use
+   COLOUR cobalt ground band, white, sunflower yellow bubbles, tomato red accent
+   TYPE Archivo 800 display + Inter text
+   LAYOUT laptop: title across the top, equation, then four bubbles in a row; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10142a);--ink:light-dark(#141a2e,#eef1fb);--soft:light-dark(#5a6178,#aab2cc);--blue:light-dark(#2347e0,#2a3fae);--yel:light-dark(#ffd23f,#ffd23f);--red:light-dark(#e5432d,#ff6a52);--panel:light-dark(#f2f4fc,#1a2040);--line:light-dark(#d9ddef,#2d3560);--ok:light-dark(#1d7a46,#5fd393)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--blue);color:#fff}
+.hero h1{font-size:clamp(40px,7vw,64px);font-weight:800}
+.hero .lead{font-size:18px;max-width:60ch;margin:12px 0 0;color:#e4e9ff}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:28px 0 8px}
+.tile{font:800 clamp(28px,5vw,44px)/1 Archivo,sans-serif;background:#fff;color:#141a2e;padding:14px 20px;border-radius:12px;box-shadow:0 5px 0 #0c1f80}
+.tile small{display:block;font:600 13px/1.3 Inter,sans-serif;color:#5a6178;margin-top:6px}
+.tile.res{background:var(--yel)}
+.op{font:800 36px Archivo,sans-serif;color:#fff}
+.pron{color:#e4e9ff;font-size:15px;margin:10px 0 0}
+.bubbles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.bub{position:relative;background:#fff;color:#141a2e;border-radius:22px;padding:18px 18px 16px}
+.bub::after{content:"";position:absolute;left:28px;bottom:-16px;border:9px solid transparent;border-top:16px solid #fff;border-left:14px solid #fff}
+.bub b{display:block;font:800 18px Archivo,sans-serif;color:var(--red);margin-bottom:6px}
+.bub p{margin:0;font-size:16px}
+.bub:nth-child(2){background:var(--yel)}.bub:nth-child(2)::after{border-top-color:var(--yel);border-left-color:var(--yel)}
+.bub:nth-child(4){background:var(--yel)}.bub:nth-child(4)::after{border-top-color:var(--yel);border-left-color:var(--yel)}
+.who{color:#dfe5ff;font-size:14px;margin:26px 0 0 8px}
+section h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.intro{color:var(--soft);max-width:65ch;margin:0 0 24px}
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+.use{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.use h3{font-size:22px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.num{font:800 15px Archivo,sans-serif;background:var(--red);color:#fff;border-radius:999px;padding:2px 10px}
+.chip{display:inline-block;font-size:13px;font-weight:600;background:var(--yel);color:#141a2e;border-radius:999px;padding:2px 10px;margin:10px 6px 4px 0}
+.ex{margin:12px 0 0;padding:0;list-style:none}
+.ex li{padding:10px 0;border-top:1px solid var(--line)}
+.ex i{display:block;color:var(--soft);font-size:14px}
+.ex mark{background:none;color:var(--red);font-weight:600}
+.note{margin-top:12px;font-size:14px;color:var(--soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft)}
+td:first-child{font-weight:600;white-space:nowrap}
+.ex-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.score{font:800 22px Archivo,sans-serif;background:var(--yel);color:#141a2e;border-radius:14px;padding:8px 16px}
+.task{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:20px}
+.task h3{font-size:22px;margin-bottom:4px}
+.task .how{color:var(--soft);margin:0 0 12px}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q .s{margin:0 0 10px;font-size:17px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+button,select,textarea{font:inherit;font-size:16px}
+.opts button,.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--blue);background:transparent;color:var(--ink);cursor:pointer;font-weight:600}
+:root[data-theme=dark] .opts button,:root[data-theme=dark] .btn{border-color:#7b93ff}
+.opts button:hover,.btn:hover{background:color-mix(in srgb,var(--blue) 12%,transparent)}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.opts button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.wrong{background:var(--red);border-color:var(--red);color:#fff}
+.opts button:disabled{cursor:default}
+.fb{margin:8px 0 0;font-size:15px;min-height:1.3em}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--red)}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px 14px;align-items:center}
+.match select{min-height:44px;width:100%;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px}
+.match .mark{grid-column:1/-1;font-size:14px;margin-top:-4px}
+textarea{width:100%;min-height:70px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
+.dlg{margin:0 0 8px}.dlg span{color:var(--red);font-weight:600}
+.sample{display:none;margin:8px 0 0;color:var(--ok)}
+.sample.show{display:block}
+.oral{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:0;padding:0;list-style:none}
+.oral li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.foot{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+.foot a{color:inherit}
+@media(max-width:900px){.bubbles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.bubbles{grid-template-columns:minmax(0,1fr)}.match{grid-template-columns:minmax(0,1fr)}.match .mark{margin-top:-6px}table{font-size:14px}th,td{padding:8px 6px}td:first-child{white-space:normal}}
+@media(prefers-reduced-motion:no-preference){.tile.res{animation:pop .6s .3s both}@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1>Cioè: la parola che spiega tutto</h1>
+    <p class="lead">Una piccola parola che gli italiani usano continuamente: per spiegare, per correggersi, per essere gentili e per chiedere “in che senso?”.</p>
+    <div class="eq" aria-label="ciò più è uguale cioè">
+      <div class="tile">ciò<small>questo, quello</small></div>
+      <div class="op">+</div>
+      <div class="tile">è<small>verbo essere</small></div>
+      <div class="op">=</div>
+      <div class="tile res">cioè<small>“questo è”, that is</small></div>
+    </div>
+    <p class="pron">Si pronuncia <strong>cio-È</strong>: due sillabe, l’accento sulla <strong>è</strong> finale. Non confonderla con <strong>ciò</strong> (una sillaba sola).</p>
+    <div class="bubbles">
+      <div class="bub"><b>Spiego meglio</b><p>Ci vediamo dopodomani, <strong>cioè</strong> giovedì.</p></div>
+      <div class="bub"><b>Mi correggo</b><p>Arrivo alle cinque… <strong>cioè</strong> no, alle sei!</p></div>
+      <div class="bub"><b>Sono gentile</b><p>Non è brutto… <strong>cioè</strong>, è un po’ lento.</p></div>
+      <div class="bub"><b>Chiedo</b><p>“Domani non lavoro.” “<strong>Cioè?</strong>”</p></div>
+    </div>
+    <p class="who">Livello A2/B1 · circa 30 minuti · con esercizi interattivi</p>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>I cinque usi di cioè</h2>
+    <p class="intro">In inglese cambia traduzione secondo il contesto: <em>that is</em>, <em>I mean</em>, <em>or rather</em>, <em>meaning?</em>, <em>like…</em> In italiano la parola è sempre la stessa.</p>
+    <div class="uses" id="uses"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Parole vicine</h2>
+    <p class="intro">Cioè va bene quasi sempre. Queste parole fanno lo stesso lavoro in situazioni più precise.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Parola</th><th>Quando si usa</th><th>Registro</th></tr></thead>
+        <tbody id="syn"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+  <div class="wrap">
+    <div class="ex-head">
+      <h2>Esercizi</h2>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <span class="score" id="score">0 / 0</span>
+        <button class="btn" id="reset" type="button">Ricomincia</button>
+      </div>
+    </div>
+
+    <div class="task" style="background:var(--bg)">
+      <h3>1 · Che cosa fa cioè in questa frase?</h3>
+      <p class="how">Scegli la funzione: spiega, corregge, ammorbidisce o chiede.</p>
+      <div id="ex1"></div>
+    </div>
+
+    <div class="task" style="background:var(--bg)">
+      <h3>2 · Completa la frase</h3>
+      <p class="how">Scegli che cosa viene dopo cioè. Alcune frasi ripassano le lezioni precedenti.</p>
+      <div class="match" id="ex2"></div>
+      <p style="margin:14px 0 0"><button class="btn" id="check2" type="button">Controlla</button></p>
+    </div>
+
+    <div class="task" style="background:var(--bg)">
+      <h3>3 · Ciò o cioè?</h3>
+      <p class="how">Ciò significa “questo” o “quello”; cioè significa “vale a dire”.</p>
+      <div id="ex3"></div>
+    </div>
+
+    <div class="task" style="background:var(--bg)">
+      <h3>4 · Rispondi a “Cioè?”</h3>
+      <p class="how">Il tuo amico non ha capito. Scrivi una risposta che spiega meglio, poi guarda un esempio.</p>
+      <div id="ex4"></div>
+    </div>
+
+    <div class="task" style="background:var(--bg)">
+      <h3>5 · A voce, con l’insegnante</h3>
+      <ul class="oral">
+        <li><strong>Dimmi di più.</strong> Rispondi con una frase breve e poi precisa con cioè: <em>Dove abiti? Che lavoro fai? Cosa fai nel fine settimana?</em></li>
+        <li><strong>Frasi misteriose.</strong> L’insegnante dice frasi vaghe (<em>“Ieri è successa una cosa incredibile.”</em>). Tu chiedi sempre <strong>Cioè?</strong> e lui spiega.</li>
+        <li><strong>Lapsus.</strong> Racconta la tua giornata e sbaglia apposta due dettagli; correggiti subito con <em>cioè no…</em></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">Esempi ed esercizi originali preparati per la lezione. Per ascoltare altri esempi: <a href="https://www.thinkinitalian.com/what-does-cioe-mean/">Think in Italian</a>.</div>
+</footer>
+
+<script>
+{
+const uses=[
+ {t:"Spiegare meglio",syn:"= vale a dire, in altre parole",en:"that is, namely",ex:[["Ci vediamo dopodomani, cioè giovedì.","See you the day after tomorrow, that is, Thursday."],["Lavoro part-time, cioè tre giorni alla settimana.","I work part-time, I mean three days a week."]],n:"L’uso più comune, anche nello scritto."},
+ {t:"Correggersi",syn:"= anzi, volevo dire",en:"I mean, or rather",ex:[["Ho comprato due chili di pane… cioè no, due etti!","I bought two kilos of bread… I mean, two hundred grams!"],["Ti presento Marco, cioè Matteo. Scusa!","This is Marco, I mean Matteo. Sorry!"]],n:"Spesso con “no”: cioè no…"},
+ {t:"Ammorbidire",syn:"= diciamo, insomma",en:"well, I mean",ex:[["La cena era cattiva? Cioè, non cattiva… un po’ salata.","Was dinner bad? Well, not bad… a bit salty."],["Il tuo amico è antipatico. Cioè, è simpatico, ma parla troppo.","Your friend is unpleasant. I mean, he’s nice, but he talks too much."]],n:"Serve a non sembrare troppo duri."},
+ {t:"Chiedere: Cioè?",syn:"= in che senso? cosa vuoi dire?",en:"meaning? what do you mean?",ex:[["— Domani non lavoro. — Cioè? — Ho un giorno libero!","— I’m not working tomorrow. — Meaning? — I have a day off!"],["— Ho una sorpresa per te. — Cioè?","— I have a surprise for you. — What do you mean?"]],n:"Da solo, con l’intonazione della domanda."},
+ {t:"Stupore (parlato)",syn:"= ma dai, davvero",en:"like, seriously",ex:[["Cioè, ma ti rendi conto? Ha vinto la lotteria!","Like, can you believe it? He won the lottery!"],["Cioè… no, non ci credo.","Seriously… no, I don’t believe it."]],n:"Tipico dei giovani. Meglio non usarlo in contesti formali."}
+];
+document.getElementById('uses').innerHTML=uses.map((u,i)=>`<article class="use"><h3><span class="num">${i+1}</span>${u.t}</h3><span class="chip">${u.syn}</span><span class="chip" style="background:var(--line);color:var(--ink)">${u.en}</span><ul class="ex">${u.ex.map(e=>`<li>${e[0].replace(/(Cioè\?|Cioè|cioè)/,'<mark>$1</mark>')}<i>${e[1]}</i></li>`).join('')}</ul><p class="note">${u.n}</p></article>`).join('');
+
+const syn=[["cioè","per spiegare, correggersi, chiedere","neutro: va bene sempre"],["vale a dire","per spiegare in modo preciso","un po’ formale"],["ovvero","per spiegare (ma può anche voler dire “oppure”)","formale, scritto"],["in altre parole","per riassumere un’idea","neutro"],["anzi","per correggersi","neutro"],["in che senso?","per chiedere una spiegazione","neutro, parlato"]];
+document.getElementById('syn').innerHTML=syn.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+let right=0,done=0;
+const sc=document.getElementById('score');
+const upd=()=>{sc.textContent=right+' / '+done};
+
+const F=["spiega","corregge","ammorbidisce","chiede"];
+const ex1=[["Il museo apre alle nove, cioè tra mezz’ora.",0],["Vengo con mia sorella… cioè, con mia cugina.",1],["— Stasera mangiamo fuori. — Cioè? — Pizza in giardino!",3],["Il tuo progetto è difficile… cioè, non impossibile, ma serve tempo.",2],["Andiamo in Toscana, cioè a Firenze e a Siena.",0],["Parto lunedì, cioè no, martedì!",1],["Il film non era brutto. Cioè, era un po’ lento.",2],["— Ho un problema con la macchina. — Cioè?",3]];
+const ex3=[["Non capisco ___ che dici.","ciò"],["Arrivo a mezzogiorno, ___ alle dodici.","cioè"],["___? Non ho capito.","Cioè"],["Tutto ___ che vedi è mio.","ciò"],["Ha detto di no, ___ non viene alla festa.","cioè"],["___ mi sembra strano.","Ciò"]];
+
+const mc=(id,data,opts,ans)=>{
+ const box=document.getElementById(id);
+ box.innerHTML=data.map((d,i)=>`<div class="q"><p class="s">${d[0]}</p><div class="opts">${opts(d).map((o,j)=>`<button type="button" data-i="${i}" data-j="${j}">${o}</button>`).join('')}</div><p class="fb" id="${id}f${i}"></p></div>`).join('');
+ box.onclick=e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  const i=+b.dataset.i,j=+b.dataset.j,d=data[i],ok=ans(d,j),row=b.parentElement,fb=document.getElementById(id+'f'+i);
+  row.querySelectorAll('button').forEach((x,k)=>{x.disabled=true;if(ans(d,k))x.classList.add('right')});
+  if(!ok)b.classList.add('wrong');
+  fb.className='fb '+(ok?'good':'bad');fb.textContent=ok?'Giusto!':'Non proprio: la risposta giusta è evidenziata in verde.';
+  done++;if(ok)right++;upd();
+ };
+};
+mc('ex1',ex1,()=>F,(d,j)=>d[1]===j);
+mc('ex3',ex3,d=>d[1][0]==='C'?['Ciò','Cioè']:['ciò','cioè'],(d,j)=>(j===0?'ciò':'cioè')===d[1].toLowerCase());
+
+const ex2=[["Sono vegetariano, cioè…","non mangio carne né pesce."],["Ho due settimane di ferie, cioè…","quattordici giorni."],["Aggiungi sale q.b., cioè…","quanto basta."],["Mio fratello è il primogenito, cioè…","il primo figlio della famiglia."],["Il negozio è chiuso oggi e domani, cioè…","riapre dopodomani."],["Abito al primo piano, cioè…","al “second floor” negli Stati Uniti."]];
+const pool=[...ex2.map(e=>e[1])].sort();
+document.getElementById('ex2').innerHTML=ex2.map((e,i)=>`<label for="m${i}">${e[0]}</label><select id="m${i}"><option value="">scegli…</option>${pool.map(p=>`<option>${p}</option>`).join('')}</select><span class="mark" id="mk${i}"></span>`).join('');
+let checked2=false;
+document.getElementById('check2').onclick=()=>{
+ ex2.forEach((e,i)=>{
+  const v=document.getElementById('m'+i).value,ok=v===e[1],m=document.getElementById('mk'+i);
+  m.className='mark fb '+(ok?'good':'bad');m.textContent=ok?'Giusto!':'Risposta: '+e[1];
+  if(!checked2){done++;if(ok)right++}
+ });
+ checked2=true;upd();
+};
+
+const ex4=[["Il mio vicino è un tipo strano.","Canta l’opera alle tre di notte!"],["Questo weekend faccio una cosa speciale.","Faccio un corso di cucina toscana."],["Oggi è stata una giornata difficile.","Ho perso il treno e ho dimenticato il telefono a casa."]];
+document.getElementById('ex4').innerHTML=ex4.map((e,i)=>`<div class="q"><p class="dlg">— ${e[0]}<br><span>— Cioè?</span></p><label class="how" for="t${i}" style="display:block;margin:0 0 6px">La tua risposta</label><textarea id="t${i}" placeholder="Scrivi qui…"></textarea><p style="margin:8px 0 0"><button class="btn" type="button" data-s="${i}">Mostra un esempio</button></p><p class="sample" id="s${i}">Esempio: — ${e[1]}</p></div>`).join('');
+document.getElementById('ex4').onclick=e=>{const b=e.target.closest('[data-s]');if(b)document.getElementById('s'+b.dataset.s).classList.toggle('show')};
+
+document.getElementById('reset').onclick=()=>{
+ right=0;done=0;checked2=false;upd();
+ mc('ex1',ex1,()=>F,(d,j)=>d[1]===j);
+ mc('ex3',ex3,d=>d[1][0]==='C'?['Ciò','Cioè']:['ciò','cioè'],(d,j)=>(j===0?'ciò':'cioè')===d[1].toLowerCase());
+ ex2.forEach((e,i)=>{document.getElementById('m'+i).value='';const m=document.getElementById('mk'+i);m.textContent='';m.className='mark'});
+ ex4.forEach((e,i)=>{document.getElementById('t'+i).value='';document.getElementById('s'+i).classList.remove('show')});
+};
+upd();
+}
+</script>
+</body>
+</html>
