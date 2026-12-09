@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Da bambino… L'imperfetto per raccontare l'infanzia (A2)</title>
+<style>
+:root{--ink:#14243a;--soft:#55657a;--accent:#1d5fa8;--accent2:#0f4c8a;--paper:#eef5fc;--line:#d6e4f3;--sun:#f2c230;--ok:#1d7a46;--no:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:18px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.12;margin:0}
+.hero{background:var(--paper);border-bottom:4px solid var(--sun);padding:40px 5vw}
+.hero .in{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,60px);color:var(--accent)}
+.hero p{font-size:19px;color:var(--soft);max-width:48ch;margin:12px 0 0}
+.tag{display:inline-block;font:700 12px/1 system-ui;letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:#fff;border-radius:99px;padding:6px 10px;margin:14px 6px 0 0}
+.hero svg{width:100%;max-height:240px}
+main{max-width:800px;margin:0 auto;padding:10px 5vw 60px}
+h2{font-size:30px;margin:44px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--sun)}
+h3{font-size:21px;color:var(--accent);margin:24px 0 8px}
+p{margin:0 0 12px}
+.goals{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--sun);border-radius:14px;padding:14px 18px;margin-top:28px}
+.goals ul{margin:6px 0 0;padding-left:20px}
+.story{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;font-size:18.5px}
+.story b{color:var(--accent)}
+.note{background:#fff6d6;border-left:4px solid var(--sun);border-radius:8px;padding:10px 14px;font-size:16.5px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:16.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--paper)}
+td b{color:var(--accent)}
+.wrap{overflow-x:auto}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.vocab div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px}
+.vocab b{display:block;color:var(--accent)}
+.vocab i{color:var(--soft)}
+.ex{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0}
+.ex h3{margin-top:0}
+.q{padding:10px 0;border-top:1px dashed var(--line)}
+.q:first-of-type{border-top:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+button{font:inherit;cursor:pointer}
+.opt{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;color:var(--ink);font-size:16px}
+.opt.right{background:#e3f4ea;border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.wrong{background:#fbe7e6;border-color:var(--no);color:var(--no)}
+select,input[type=text],textarea{font:inherit;font-size:16.5px;border:1px solid #b9cde4;border-radius:8px;padding:5px 8px;background:#fff;color:var(--ink)}
+input[type=text]{width:9.5em}
+input.long{width:min(100%,22em)}
+textarea{width:100%;min-height:120px}
+.ok{border-color:var(--ok)!important;background:#e3f4ea!important}
+.ko{border-color:var(--no)!important;background:#fbe7e6!important}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.btn{border:0;background:var(--accent);color:#fff;border-radius:10px;padding:9px 14px;font-weight:700;font-size:15px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.score{font-weight:700;color:var(--accent2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.cards div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16.5px}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--accent2);font-weight:700;min-height:32px}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+footer{max-width:800px;margin:0 auto;padding:20px 5vw 40px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:720px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:160px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+ <div>
+  <h1>Da bambino…</h1>
+  <p>Raccontare l'infanzia con l'imperfetto: com'era la vita, cosa facevi, cosa ti piaceva.</p>
+  <span class="tag">Livello A2</span><span class="tag">Imperfetto</span><span class="tag">Lessico dell'infanzia</span>
+ </div>
+ <svg viewBox="0 0 300 220" role="img" aria-label="Un paese sulla collina vicino al mare, con un aquilone">
+  <circle cx="240" cy="50" r="26" fill="#f2c230"/>
+  <path d="M0 170 Q60 120 120 150 T240 140 T300 150 V220 H0Z" fill="#cfe1f3"/>
+  <path d="M0 190 Q50 175 100 190 T200 190 T300 190 V220 H0Z" fill="#1d5fa8"/>
+  <g fill="#fff" stroke="#14243a" stroke-width="1.5">
+   <rect x="70" y="118" width="22" height="22"/><path d="M68 118 L81 106 L94 118Z" fill="#c8643b"/>
+   <rect x="98" y="124" width="18" height="18"/><path d="M96 124 L107 114 L118 124Z" fill="#c8643b"/>
+   <rect x="122" y="112" width="12" height="30"/><path d="M120 112 L128 100 L136 112Z" fill="#c8643b"/>
+  </g>
+  <path d="M180 60 L200 40 L215 62 L196 80Z" fill="#fff" stroke="#14243a" stroke-width="1.5"/>
+  <path d="M196 80 Q190 110 160 130 Q150 140 152 150" fill="none" stroke="#14243a" stroke-width="1.2"/>
+ </svg>
+</div></header>
+
+<main>
+<div class="goals"><b>In questa lezione impari a:</b>
+<ul><li>formare l'<b>imperfetto</b> dei verbi regolari e di alcuni irregolari (essere, fare, bere, dire)</li>
+<li>parlare di <b>abitudini</b> del passato: di solito, ogni estate, spesso, mai…</li>
+<li>descrivere persone, luoghi e situazioni di quando eri piccolo/a</li>
+<li>usare parole utili sulla scuola, il gioco e la famiglia</li></ul></div>
+
+<h2>1. Leggi: nonna Lucia racconta</h2>
+<p>Giulia, 16 anni, chiede alla nonna: «Nonna, com'era la tua vita quando eri piccola?»</p>
+<div class="story">
+<p>«Quando <b>ero</b> piccola <b>abitavo</b> in un paesino sulle colline dell'Abruzzo, vicino al mare. La casa <b>era</b> piccola e d'inverno <b>faceva</b> freddo. Non <b>avevamo</b> la televisione: la sera la mia famiglia <b>stava</b> in cucina vicino al camino e mio nonno <b>raccontava</b> storie.</p>
+<p>La mattina <b>andavo</b> a scuola a piedi con mio fratello Pietro. La maestra <b>era</b> severa, ma molto brava. La mia materia preferita <b>era</b> la geografia: <b>guardavo</b> le cartine e <b>sognavo</b> di viaggiare. La matematica invece non mi <b>piaceva</b> per niente!</p>
+<p>Il pomeriggio <b>facevo</b> i compiti e poi <b>uscivo</b> a giocare in piazza con gli altri bambini. <b>Giocavamo</b> a nascondino, <b>saltavamo</b> la corda e qualche volta <b>litigavamo</b>. Per merenda la mamma ci <b>dava</b> pane e olio.</p>
+<p>D'estate <b>aiutavo</b> i miei genitori nell'orto, ma la domenica <b>andavamo</b> al mare con la bicicletta. <b>Era</b> la giornata più bella della settimana.»</p>
+</div>
+<p class="note">Le parole in blu sono verbi all'<b>imperfetto</b>. Nonna Lucia lo usa per descrivere com'era la sua vita e cosa faceva di solito.</p>
+
+<div class="ex" data-ex="mc">
+<h3>Hai capito? Scegli la risposta giusta</h3>
+<div class="q" data-ans="vicino al mare"><p>1. Il paese di nonna Lucia era…</p><div class="opts"><button class="opt" type="button">in una grande città</button><button class="opt" type="button">vicino al mare</button><button class="opt" type="button">in montagna, lontano dal mare</button></div></div>
+<div class="q" data-ans="il nonno raccontava storie"><p>2. La sera, in cucina…</p><div class="opts"><button class="opt" type="button">guardavano la televisione</button><button class="opt" type="button">il nonno raccontava storie</button><button class="opt" type="button">facevano i compiti</button></div></div>
+<div class="q" data-ans="a piedi"><p>3. Lucia andava a scuola…</p><div class="opts"><button class="opt" type="button">in autobus</button><button class="opt" type="button">in bicicletta</button><button class="opt" type="button">a piedi</button></div></div>
+<div class="q" data-ans="la geografia"><p>4. La sua materia preferita era…</p><div class="opts"><button class="opt" type="button">la matematica</button><button class="opt" type="button">la geografia</button><button class="opt" type="button">la storia</button></div></div>
+<div class="q" data-ans="pane e olio"><p>5. Per merenda mangiava…</p><div class="opts"><button class="opt" type="button">pane e olio</button><button class="opt" type="button">un gelato</button><button class="opt" type="button">pane e cioccolata</button></div></div>
+<div class="q" data-ans="la domenica"><p>6. Andava al mare…</p><div class="opts"><button class="opt" type="button">tutti i giorni</button><button class="opt" type="button">la domenica</button><button class="opt" type="button">mai</button></div></div>
+<div class="bar"><span class="score" data-score></span><button class="btn ghost" data-act="reset" type="button">Ricomincia</button></div>
+</div>
+
+<h2>2. Grammatica: l'imperfetto</h2>
+<h3>Come si forma</h3>
+<p>Togli <b>-re</b> dall'infinito e aggiungi le desinenze: <b>-vo, -vi, -va, -vamo, -vate, -vano</b>.</p>
+<div class="wrap"><table>
+<tr><th></th><th>giocare</th><th>leggere</th><th>dormire</th></tr>
+<tr><td>io</td><td>gioca<b>vo</b></td><td>legge<b>vo</b></td><td>dormi<b>vo</b></td></tr>
+<tr><td>tu</td><td>gioca<b>vi</b></td><td>legge<b>vi</b></td><td>dormi<b>vi</b></td></tr>
+<tr><td>lui / lei / Lei</td><td>gioca<b>va</b></td><td>legge<b>va</b></td><td>dormi<b>va</b></td></tr>
+<tr><td>noi</td><td>gioca<b>vamo</b></td><td>legge<b>vamo</b></td><td>dormi<b>vamo</b></td></tr>
+<tr><td>voi</td><td>gioca<b>vate</b></td><td>legge<b>vate</b></td><td>dormi<b>vate</b></td></tr>
+<tr><td>loro</td><td>gioca<b>vano</b></td><td>legge<b>vano</b></td><td>dormi<b>vano</b></td></tr>
+</table></div>
+<h3>Quattro irregolari importanti</h3>
+<div class="wrap"><table>
+<tr><th></th><th>essere</th><th>fare</th><th>bere</th><th>dire</th></tr>
+<tr><td>io</td><td><b>ero</b></td><td><b>facevo</b></td><td><b>bevevo</b></td><td><b>dicevo</b></td></tr>
+<tr><td>tu</td><td>eri</td><td>facevi</td><td>bevevi</td><td>dicevi</td></tr>
+<tr><td>lui / lei</td><td>era</td><td>faceva</td><td>beveva</td><td>diceva</td></tr>
+<tr><td>noi</td><td>eravamo</td><td>facevamo</td><td>bevevamo</td><td>dicevamo</td></tr>
+<tr><td>voi</td><td>eravate</td><td>facevate</td><td>bevevate</td><td>dicevate</td></tr>
+<tr><td>loro</td><td>erano</td><td>facevano</td><td>bevevano</td><td>dicevano</td></tr>
+</table></div>
+<p class="note"><b>Trucco:</b> fare, bere e dire prendono la forma "vecchia" del verbo: <i>fac-ere</i>, <i>bev-ere</i>, <i>dic-ere</i>. Poi sono regolari! Attenzione all'accento: si dice <i>gioc<u>a</u>vo</i>, ma <i>gioc<u>a</u>vano</i> (l'accento non va sull'ultima sillaba).</p>
+
+<h3>Quando si usa</h3>
+<div class="wrap"><table>
+<tr><th>Per…</th><th>Esempio</th></tr>
+<tr><td><b>abitudini</b> del passato (cose che si ripetevano)</td><td>La mattina <b>andavo</b> a scuola a piedi.</td></tr>
+<tr><td><b>descrivere</b> persone, luoghi, il tempo</td><td>La maestra <b>era</b> severa. D'inverno <b>faceva</b> freddo.</td></tr>
+<tr><td>dire cosa <b>piaceva</b>, cosa si <b>pensava</b> o si <b>voleva</b></td><td>Non mi <b>piaceva</b> la matematica. <b>Sognavo</b> di viaggiare.</td></tr>
+</table></div>
+<p><b>Parole che "chiamano" l'imperfetto:</b> quando ero piccolo/a · da bambino/a · a quei tempi · una volta · di solito · sempre · spesso · ogni giorno / ogni estate · la domenica · mai</p>
+
+<h2>3. Le parole dell'infanzia</h2>
+<div class="vocab">
+<div><b>la maestra / il maestro</b><i>elementary school teacher</i></div>
+<div><b>la materia preferita</b><i>favorite subject</i></div>
+<div><b>i compiti</b><i>homework</i></div>
+<div><b>la merenda</b><i>afternoon snack</i></div>
+<div><b>giocare a nascondino</b><i>to play hide-and-seek</i></div>
+<div><b>saltare la corda</b><i>to jump rope</i></div>
+<div><b>andare in bicicletta</b><i>to ride a bike</i></div>
+<div><b>la piazza / il cortile</b><i>town square / courtyard</i></div>
+<div><b>litigare</b><i>to argue, to fight</i></div>
+<div><b>annoiarsi</b><i>to get bored</i></div>
+<div><b>avere paura di…</b><i>to be afraid of…</i></div>
+<div><b>severo / severa</b><i>strict</i></div>
+<div><b>sognare di…</b><i>to dream of…</i></div>
+<div><b>l'orto</b><i>vegetable garden</i></div>
+<div><b>da grande</b><i>when I grow up</i></div>
+<div><b>il fratello maggiore / minore</b><i>older / younger brother</i></div>
+</div>
+
+<h2>4. Esercizi</h2>
+
+<div class="ex" data-ex="fill">
+<h3>A. Completa con l'imperfetto</h3>
+<div class="q" data-ans="giocavo">1. Da bambino io <input type="text" aria-label="1"> (giocare) sempre a calcio.</div>
+<div class="q" data-ans="leggevi">2. Tu <input type="text" aria-label="2"> (leggere) molti fumetti?</div>
+<div class="q" data-ans="era">3. Mia nonna <input type="text" aria-label="3"> (essere) molto simpatica.</div>
+<div class="q" data-ans="dormivamo">4. D'estate noi <input type="text" aria-label="4"> (dormire) con la finestra aperta.</div>
+<div class="q" data-ans="facevate">5. Voi cosa <input type="text" aria-label="5"> (fare) la domenica?</div>
+<div class="q" data-ans="bevevano">6. I miei fratelli <input type="text" aria-label="6"> (bere) tanto latte.</div>
+<div class="q" data-ans="diceva">7. Mio padre <input type="text" aria-label="7"> (dire) sempre: «Prima i compiti!»</div>
+<div class="q" data-ans="eravamo">8. Io e mia sorella <input type="text" aria-label="8"> (essere) molto timide.</div>
+<div class="bar"><button class="btn" data-act="check" type="button">Controlla</button><span class="score" data-score></span><button class="btn ghost" data-act="reset" type="button">Ricomincia</button></div>
+</div>
+
+<div class="ex" data-ex="sel">
+<h3>B. L'infanzia di Tom a Boston</h3>
+<p>Tom è americano e studia italiano. Scegli la parola giusta.</p>
+<div class="q" data-ans="ero">1. Quando <select aria-label="1"><option value="">…</option><option>sono</option><option>ero</option><option>sarò</option></select> piccolo, abitavo a Boston.</div>
+<div class="q" data-ans="faceva">2. D'inverno <select aria-label="2"><option value="">…</option><option>faceva</option><option>facevo</option><option>fa</option></select> molto freddo e nevicava.</div>
+<div class="q" data-ans="di solito">3. <select aria-label="3"><option value="">…</option><option>Ieri</option><option>Di solito</option><option>Domani</option></select> andavo a scuola in autobus.</div>
+<div class="q" data-ans="merenda">4. Il pomeriggio mangiavo un panino per <select aria-label="4"><option value="">…</option><option>merenda</option><option>maestra</option><option>materia</option></select>.</div>
+<div class="q" data-ans="piaceva">5. Mi <select aria-label="5"><option value="">…</option><option>piacevo</option><option>piaceva</option><option>piacevano</option></select> molto la scienza.</div>
+<div class="q" data-ans="avevo paura">6. <select aria-label="6"><option value="">…</option><option>Avevo paura</option><option>Ero paura</option><option>Facevo paura</option></select> del cane dei vicini!</div>
+<div class="q" data-ans="da grande">7. Pensavo: «<select aria-label="7"><option value="">…</option><option>Da piccolo</option><option>Da grande</option><option>Da solo</option></select> faccio l'astronauta!»</div>
+<div class="bar"><button class="btn" data-act="check" type="button">Controlla</button><span class="score" data-score></span><button class="btn ghost" data-act="reset" type="button">Ricomincia</button></div>
+</div>
+
+<div class="ex" data-ex="trans">
+<h3>C. Adesso e una volta</h3>
+<p>Oggi la vita di Marco è diversa. Scrivi la frase all'imperfetto. Esempio: <i>Adesso lavora molto.</i> → <i>Una volta <b>lavorava</b> poco.</i></p>
+<div class="q" data-ans="abitava">1. Adesso abita a Milano. → Da bambino <input type="text" aria-label="1"> a Bari.</div>
+<div class="q" data-ans="beveva">2. Adesso beve il caffè. → Da bambino <input type="text" aria-label="2"> il latte.</div>
+<div class="q" data-ans="si svegliava">3. Adesso si sveglia alle sei. → Da bambino <input type="text" aria-label="3"> alle otto.</div>
+<div class="q" data-ans="aveva">4. Adesso ha la barba. → Da bambino <input type="text" aria-label="4"> i capelli lunghi.</div>
+<div class="q" data-ans="andava">5. Adesso va in ufficio in macchina. → Da bambino <input type="text" aria-label="5"> a scuola in bicicletta.</div>
+<div class="q" data-ans="era">6. Adesso è molto tranquillo. → Da bambino <input type="text" aria-label="6"> molto vivace.</div>
+<div class="bar"><button class="btn" data-act="check" type="button">Controlla</button><span class="score" data-score></span><button class="btn ghost" data-act="reset" type="button">Ricomincia</button></div>
+</div>
+
+<div class="ex">
+<h3>D. Parliamo! Domande sulla tua infanzia</h3>
+<p>Rispondi a voce (con l'insegnante o con un compagno). Usa l'imperfetto!</p>
+<div class="cards">
+<div>Dove abitavi da bambino/a? Com'era la tua casa?</div>
+<div>Con chi giocavi? A che cosa giocavate?</div>
+<div>Com'era la tua scuola? E il tuo maestro o la tua maestra?</div>
+<div>Cosa mangiavi per merenda?</div>
+<div>Cosa facevi d'estate?</div>
+<div>Di cosa avevi paura?</div>
+<div>Avevi un animale? Come si chiamava?</div>
+<div>Cosa volevi fare da grande?</div>
+</div>
+</div>
+
+<div class="ex">
+<h3>E. Gioco: una frase falsa</h3>
+<p>Scrivi <b>cinque frasi</b> sulla tua infanzia: quattro vere e <b>una falsa</b>. Leggile all'insegnante o a un amico: deve indovinare qual è la frase falsa e chiederti: «Davvero? Perché…?»</p>
+<p><i>Esempio: Da bambina avevo un coniglio. Ogni estate andavo dai nonni in Florida. Non mi piacevano le verdure. Suonavo il violino. Avevo paura del buio.</i></p>
+<textarea aria-label="Le tue frasi" placeholder="Da bambino/a…"></textarea>
+</div>
+
+<details><summary>Soluzioni</summary>
+<p><b>Hai capito?</b> 1 vicino al mare · 2 il nonno raccontava storie · 3 a piedi · 4 la geografia · 5 pane e olio · 6 la domenica<br>
+<b>A.</b> 1 giocavo · 2 leggevi · 3 era · 4 dormivamo · 5 facevate · 6 bevevano · 7 diceva · 8 eravamo<br>
+<b>B.</b> 1 ero · 2 faceva · 3 Di solito · 4 merenda · 5 piaceva · 6 Avevo paura · 7 Da grande<br>
+<b>C.</b> 1 abitava · 2 beveva · 3 si svegliava · 4 aveva · 5 andava · 6 era</p>
+</details>
+</main>
+<footer>Lezione di livello A2 · testi ed esercizi originali.</footer>
+
+<script>
+(function(){
+var norm=function(s){return (s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[.!?]$/,'');};
+var mc=document.querySelector('[data-ex=mc]');
+function mcScore(){var qs=mc.querySelectorAll('.q'),ok=0,done=0;qs.forEach(function(q){if(q.dataset.done){done++;if(q.dataset.done==='1')ok++;}});mc.querySelector('[data-score]').textContent=done?ok+' / '+qs.length:'';}
+mc.querySelectorAll('.q').forEach(function(q){q.querySelectorAll('.opt').forEach(function(o){o.addEventListener('click',function(){if(q.dataset.done)return;var good=o.textContent===q.dataset.ans;o.classList.add(good?'right':'wrong');if(!good)q.querySelectorAll('.opt').forEach(function(x){if(x.textContent===q.dataset.ans)x.classList.add('right');});q.dataset.done=good?'1':'0';mcScore();});});});
+mc.querySelector('[data-act=reset]').addEventListener('click',function(){mc.querySelectorAll('.q').forEach(function(q){delete q.dataset.done;});mc.querySelectorAll('.opt').forEach(function(o){o.classList.remove('right','wrong');});mcScore();});
+['fill','sel','trans'].forEach(function(k){var ex=document.querySelector('[data-ex='+k+']');
+ ex.querySelector('[data-act=check]').addEventListener('click',function(){var qs=ex.querySelectorAll('.q'),ok=0;qs.forEach(function(q){var f=q.querySelector('input,select');var g=norm(f.value)===norm(q.dataset.ans);f.classList.toggle('ok',g);f.classList.toggle('ko',!g);if(g)ok++;});ex.querySelector('[data-score]').textContent=ok+' / '+qs.length;});
+ var r=ex.querySelector('[data-act=reset]');if(r)r.addEventListener('click',function(){ex.querySelectorAll('input,select').forEach(function(f){f.value='';f.classList.remove('ok','ko');});ex.querySelector('[data-score]').textContent='';});});
+document.querySelectorAll('[data-ex=trans] .q, [data-ex=fill] .q').forEach(function(){});
+})();
+</script>
+</body>
+</html>
